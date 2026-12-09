@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Legal Research Assistant</title></head>
+<body style="font-family: sans-serif; max-width: 700px; margin: 40px auto;">
+<h2>Legal Research Assistant (DPDP Act)</h2>
+<input id="q" style="width: 70%; padding: 8px;" placeholder="Ask a question about the DPDP Act">
+<button onclick="go()" style="padding: 8px;">Ask</button>
+<pre id="out" style="white-space: pre-wrap;"></pre>
+<script>
+async function go() {
+  document.getElementById("out").innerText = "Thinking...";
+  const r = await fetch("/ask?q=" + encodeURIComponent(document.getElementById("q").value));
+  const d = await r.json();
+  let t = d.answer;
+  if (d.fake.length) { t += "\n\nWarning: invented sections: " + d.fake.join(", "); }
+  else { t += "\n\nAll citations verified against the Acts."; }
+  document.getElementById("out").innerText = t;
+}
+</script>
+</body>
+</html>
